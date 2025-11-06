@@ -1,10 +1,9 @@
----
 name: diff-check
 on: [push]
 
 jobs:
   appraisal:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     env:
       DIFF_CHECK_APPRAISAL: "true"
     steps:
@@ -16,7 +15,7 @@ jobs:
           command: bundle exec appraisal
 
   builds:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Set up JS

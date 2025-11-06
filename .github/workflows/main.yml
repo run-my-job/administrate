@@ -1,15 +1,9 @@
----
 name: Tests
-on:
-  push:
-    branches:
-      - 'main'
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -26,7 +20,7 @@ jobs:
           POSTGRES_DB: administrate_test
           POSTGRES_PASSWORD: administrate
         ports:
-           - 5432:5432
+          - 5432:5432
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -51,7 +45,8 @@ jobs:
         run: yarn install
       - name: Setup the environment
         run: cp .sample.env .env
-      - run: cp spec/example_app/config/database.yml.sample spec/example_app/config/database.yml
+      - run: cp spec/example_app/config/database.yml.sample 
+          spec/example_app/config/database.yml
       - name: Setup the database
         run: bundle exec rake db:setup
       - name: Build assets
@@ -60,7 +55,7 @@ jobs:
         run: bundle exec rspec
 
   appraisal:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -84,7 +79,7 @@ jobs:
           POSTGRES_DB: administrate_test
           POSTGRES_PASSWORD: administrate
         ports:
-           - 5432:5432
+          - 5432:5432
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -94,7 +89,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Setup the environment
         run: cp .sample.env .env
-      - run: cp spec/example_app/config/database.yml.sample spec/example_app/config/database.yml
+      - run: cp spec/example_app/config/database.yml.sample 
+          spec/example_app/config/database.yml
       - name: Prepare main database schema
         run: bin/generate-database-schema
       - name: Set up Ruby ${{ matrix.ruby }}

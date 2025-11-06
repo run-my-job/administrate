@@ -1,15 +1,9 @@
----
 name: Bundler Audit
-on:
-  push:
-    branches:
-      - 'main'
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: 'Bundler Audit'
